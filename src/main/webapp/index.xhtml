@@ -4,54 +4,78 @@
       xmlns:h="jakarta.faces.html"
       xmlns:f="jakarta.faces.core">
     <h:head>
-        <title>Facelet Title</title>
+        <title>Movie Theater</title>
     </h:head>
     <h:body>
-        <h:link outcome="AddMovie.jsf" value="AddMovie"/><br/><br/>
-        <h:link outcome="AllMovie.jsf" value="AllMovue"></h:link><br/><br/>
+        <h:link outcome="AddMovie.jsf" value="Add Movie" /><br/><br/>
+        <h:link outcome="AllMovie.jsf" value="All Movies"/><br/><br/>
         <h:link outcome="AddMovieToTheater.jsf" value="Add Movie To Theater"/><br/><br/>
 
+        <f:view>
 
-        <h:form>
-            <h1>Movies & Their Theaters</h1>
 
-            <h:dataTable value="#{homeBean.movies}" var="item" border="1">
-                <h:column>
-                    <f:facet name="header">Movie</f:facet>
-                        #{item.moviename}
-                </h:column>
+            <h:form>
+                <h1><h:outputText value="List"/></h1>
+                <h:dataTable value="#{homeBean.movies}" var="item">
 
-                <h:column>
-                    <f:facet name="header">Theaters</f:facet>
+                    <h:column>
+                        <f:facet name="header">
+                            <h:outputText value="MovieName"/>
+                        </f:facet>
+                        <h:outputText value="#{item.moviename}"/>
+                    </h:column>
 
-                    <h:dataTable value="#{item.theaterCollection}" var="t" border="1">
+                    <h:column>
+                        <f:facet name="header">
+                            <h:outputText value="City"/>
+                        </f:facet>
 
-                        <h:column>
-                            <f:facet name="header">Name</f:facet>
-                                #{t.name}
-                        </h:column>
+                        <h:dataTable value="#{item.theaterCollection}" var="theater">
+                            <h:column>
 
-                        <h:column>
-                            <f:facet name="header">City</f:facet>
-                                #{t.city}
-                        </h:column>
+                                <h:outputText value="#{theater.city}"/>    
+                                <hr/>
+                            </h:column>
+                        </h:dataTable>
+                    </h:column>
 
-                        <h:column>
-                            <f:facet name="header">State</f:facet>
-                                #{t.state}
-                        </h:column>
+                    <h:column>
+                        <f:facet name="header">
+                            <h:outputText value="State"/>
+                        </f:facet>
 
-                        <h:column>
-                            <h:commandButton value="Remove"
-                                             action="#{homeBean.deleteMovieFromTheater(item.id, t.id)}"/>
-                        </h:column>
+                        <h:dataTable value="#{item.theaterCollection}" var="theater">
+                            <h:column>
 
-                    </h:dataTable>
+                                <h:outputText value="#{theater.state}"/>    
+                                <hr/>
+                            </h:column>
+                        </h:dataTable>
+                    </h:column>
 
-                </h:column>
-            </h:dataTable>
 
-        </h:form>
+                    <h:column>
+                        <f:facet name="header">
+                            <h:outputText value="Theater Name"/>
+                        </f:facet>
+
+                        <h:dataTable value="#{item.theaterCollection}" var="theater">
+                            <h:column>
+
+                                <h:outputText value="#{theater.name}"/>    
+                                <hr/>
+                            </h:column>
+                            <h:column>
+
+                                <h:commandButton value="Delete" action="#{homeBean.deletMovieFromTheater(item.id, theater.id)}"/>    
+                                <hr/>
+                            </h:column>
+                        </h:dataTable>
+                    </h:column>
+
+                </h:dataTable>
+            </h:form>
+        </f:view>
 
     </h:body>
 </html>

@@ -10,11 +10,11 @@
             <h1><h:outputText value="Create Movie"/></h1>
             <h:panelGrid columns="3">
                 <h:outputLabel value="Movie Name" for="MovieName"/>
-                <h:inputText value="#{home.mName}" required="true" requiredMessage="Movie Name Required"/>
+                <h:inputText value="#{homeBean.mName}" required="true" requiredMessage="Movie Name Required"/>
                 <h:message for="moviename" style="color:red"/>
 
             </h:panelGrid>
-            <h:commandButton action="#{home.addMovie()}" value="Add Movie"/>
+            <h:commandButton action="#{homeBean.addMovie()}" value="Add Movie"/>
             <h:messages style="color:red"/>
 
         </h:form>
