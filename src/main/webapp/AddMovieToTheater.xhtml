@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+    <h:head>
+        <title>Assign Movie</title>
+    </h:head>
+    <h:body>
+        <h:form>
+            <h:outputText value="Select Movie : " />
+            <h:selectOneMenu value="#{homeBean.mId}">
+                <f:selectItems value="#{homeBean.movies}" 
+                               var="m"
+                               itemLabel="#{m.moviename}"
+                               itemValue="#{m.id}" />
+            </h:selectOneMenu>
+
+            <br/><br/>
+
+            <h:outputText value="Select Theater : " />
+            <h:selectOneMenu value="#{homeBean.tId}">
+                <f:selectItems value="#{homeBean.theaters}" 
+                               var="t"
+                               itemLabel="#{t.name}"
+                               itemValue="#{t.id}" />
+            </h:selectOneMenu>
+
+            <br/><br/>
+
+            <h:commandButton value="Assign" action="#{homeBean.addMovieToTheater}" />
+        </h:form>
+    </h:body>
+</html>

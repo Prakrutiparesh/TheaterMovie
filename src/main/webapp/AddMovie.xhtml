@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html">
+    <h:head>
+        <title>Facelet Title</title>
+    </h:head>
+    <h:body>
+        <h:form>
+            <h1><h:outputText value="create Movie"></h:outputText></h1>
+            <h:panelGrid columns="2">
+                <h:outputLabel value="MovieName" for="movieName"></h:outputLabel>
+                <h:inputText id="movieName" value="#{homeBean.mName}" title="MovieName"/>
+            </h:panelGrid>
+            <h:commandButton value="Add Movie" action="#{homeBean.addMovie()}"/>
+        </h:form>
+    </h:body>
+</html>
