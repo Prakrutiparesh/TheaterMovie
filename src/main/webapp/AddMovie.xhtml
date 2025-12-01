@@ -7,13 +7,16 @@
     </h:head>
     <h:body>
         <h:form>
-            <h1><h:outputText value="create Movie"></h:outputText></h1>
-            <h:panelGrid columns="2">
-                <h:outputLabel value="MovieName" for="movieName"></h:outputLabel>
-                <h:inputText id="movieName" value="#{homeBean.mName}" title="MovieName" required="true" requiredMessage="Movie Name is Required"/>
-                <h:message for="movieName" style="color:red"/>
+            <h1><h:outputText value="Create Movie"/></h1>
+            <h:panelGrid columns="3">
+                <h:outputLabel value="Movie Name" for="MovieName"/>
+                <h:inputText value="#{home.mName}" required="true" requiredMessage="Movie Name Required"/>
+                <h:message for="moviename" style="color:red"/>
+
             </h:panelGrid>
-            <h:commandButton value="Add Movie" action="#{homeBean.addMovie()}"/>
+            <h:commandButton action="#{home.addMovie()}" value="Add Movie"/>
+            <h:messages style="color:red"/>
+
         </h:form>
     </h:body>
 </html>
